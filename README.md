@@ -1,4 +1,4 @@
-# Responsive Image Slider
+# Responsive Image Slider, Border animation
 
 A responsive and dynamic image slider built with HTML, CSS, and JavaScript, fetching stunning images from the Pexels API and powered by Swiper.js
 
@@ -11,6 +11,7 @@ A responsive and dynamic image slider built with HTML, CSS, and JavaScript, fetc
 - Pagination bullets and navigation arrows
 - Loader while images load
 - Dynamic titles and descriptions for each slide
+- add: Border animation
 
 ---
 
