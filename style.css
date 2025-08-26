@@ -8,11 +8,15 @@
 }
 
 body {
+  min-height: 100dvh;
+  background: linear-gradient(#efefff, #cccbff);
+}
+
+.main-container {
   display: flex;
   align-items: center;
   justify-content: center;
   min-height: 100dvh;
-  background: linear-gradient(#efefff, #cccbff);
 }
 
 .wrapper {
@@ -191,3 +195,66 @@ body {
     display: none;
   }
 }
+
+
+
+/* animasi border start*/
+.border-div {
+  margin-bottom: 100px;
+  margin: auto;
+  padding: 2rem;
+  width: 300px;
+  background: #1c1f2b;
+  color: white;
+  text-align: center;
+  border-radius: 10px;
+  position: relative;
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* Default: border hilang */
+.border-div::after,
+.border-div::before {
+  content: "";
+  position: absolute;
+  height: 100%;
+  width: 100%;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  z-index: -1;
+  padding: 3px;
+  border-radius: 10px;
+  opacity: 0; /* border hilang saat idle */
+  transition: opacity 0.5s ease;
+}
+
+/* Efek blur glow */
+.border-div::before {
+  filter: blur(1.5rem);
+}
+
+/* Saat hover : border muncul & animasi aktif */
+.border-div:hover::after,
+.border-div:hover::before {
+  opacity: 1; /* border muncul */
+  background-image: conic-gradient(from var(--angle), #ff4545, #00ff99, #006aff, #ff0095, #ff4545);
+  animation: spin 3s linear infinite;
+}
+
+/* Keyframe spin */
+@keyframes spin {
+  from {
+    --angle: 0deg;
+  }
+  to {
+    --angle: 360deg;
+  }
+}
+
+/* animasi border end*/
